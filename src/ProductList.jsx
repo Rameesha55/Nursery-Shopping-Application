@@ -240,7 +240,12 @@ function ProductList({ onHomeClick }) {
 
     const handleCartClick = (e) => {
         e.preventDefault();
-        setShowCart(true); // Set showCart to true when cart icon is clicked
+        if(showCart===false){
+            setShowCart(true)
+        }
+        else{
+            setShowCart(false)
+        } 
     };
     const handlePlantsClick = (e) => {
         e.preventDefault();
@@ -252,6 +257,8 @@ function ProductList({ onHomeClick }) {
         e.preventDefault();
         setShowCart(false);
     };
+
+   const [addedToCart, setAddedToCart] = useState({});
     return (
         <div>
             <div className="navbar" style={styleObj}>
@@ -274,6 +281,40 @@ function ProductList({ onHomeClick }) {
             </div>
             {!showCart ? (
                 <div className="product-grid">
+
+
+{
+    plantsArray.map((item,index)=>(
+        <div key={index}>
+
+            <div>{item.category}</div>
+            <div className='product-list'>
+            {
+                item.plants.map((plants,plantsID)=>(
+                    <div key={plantsID}>
+                         <div><img>{plants.image}</img> </div> 
+                         <div className='product-title'>{plants.name}</div>
+                         <span className='product-cost'>{plants.cost}</span>
+                         <div className='product-description'>{plants.description}</div>
+<button className='product-button' onClick={handleAddToCart(plants)}>Add to Cart</button>
+                    </div>
+
+                    
+                 ) )
+            }
+            
+
+
+            </div>
+            
+
+
+        </div>
+    ))
+}
+
+
+
 
 
                 </div>
