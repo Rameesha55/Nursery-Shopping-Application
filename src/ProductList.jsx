@@ -1,10 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import './ProductList.css'
 import CartItem from './CartItem';
+import { useDispatch } from 'react-redux';
+import { addItem } from './CartSlice';
 function ProductList({ onHomeClick }) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+const dispatch=useDispatch();
+    const handleAddToCart=(product)=>{
+        dispatch(addItem(product));
+        setAddedToCart(true);
 
+    }
     const plantsArray = [
         {
             category: "Air Purifying Plants",
@@ -292,11 +299,11 @@ function ProductList({ onHomeClick }) {
             {
                 item.plants.map((plants,plantsID)=>(
                     <div key={plantsID}>
-                         <div><img>{plants.image}</img> </div> 
+                         <div><img src={plants.image}></img> </div> 
                          <div className='product-title'>{plants.name}</div>
                          <span className='product-cost'>{plants.cost}</span>
                          <div className='product-description'>{plants.description}</div>
-<button className='product-button' onClick={handleAddToCart(plants)}>Add to Cart</button>
+<button className='product-button' onClick={()=>handleAddToCart(plants)}>Add to Cart</button>
                     </div>
 
                     
