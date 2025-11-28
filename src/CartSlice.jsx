@@ -19,7 +19,12 @@ else{
 
 
     removeItem: (state, action) => {
- state.items = state.items.filter(item => item.name !== name);
+      const{name}=action.payload;
+ 
+      
+        state.items = state.items.filter(item => item.name !== name);
+      
+ 
 
     },
     updateQuantity: (state, action) => {
