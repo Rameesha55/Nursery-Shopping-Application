@@ -9,16 +9,10 @@ const CartItem = ({ onContinueShopping }) => {
   const[increment,setIncrement]=useState('');
   const[decrement,setDecrement]=useState('');
 
+const handleCheckout=()=>{
+  alert('This functionality is not yet available');
+}
 
-  const calculateTotalAmount = () => {
-let total=0;
-cart.forEach(element => {
-  const itemCost=parseFloat(element.cost.substring(1));
-  total+=itemCost * element.quantity
-
-});
-return total;
-  };
 
   const handleContinueShopping = (e) => {
    onContinueShopping(e);
@@ -44,16 +38,23 @@ dispatch(removeItem({name:item.name}));
     dispatch(removeItem({name:item.name}));
   };
 
-  // Calculate total cost based on quantity for an item
-  const calculateTotalCost = (item) => {
- const cost=parseFloat(item.cost.substring(1));
- const total=(cost * item.quantity).toFixed(2);
- return total;
-  };
+const calculateIndividualTotals = (item) => {
+  const itemCost = parseFloat(item.cost.substring(1));
+  return itemCost * item.quantity;
+};
+
+
+const calculateGrandTotal = () => {
+  return cart.reduce((sum, item) => {
+    return sum + calculateIndividualTotals(item);
+  }, 0);
+};
+
+
 
   return (
     <div className="cart-container">
-      <h2 style={{ color: 'black' }}>Total Cart Amount: ${calculateTotalAmount()}</h2>
+       
       <div>
         {cart.map(item => (
           <div className="cart-item" key={item.name}>
@@ -66,7 +67,7 @@ dispatch(removeItem({name:item.name}));
                 <span className="cart-item-quantity-value">{item.quantity}</span>
                 <button className="cart-item-button cart-item-button-inc" onClick={() => handleIncrement(item)}>+</button>
               </div>
-              <div className="cart-item-total">Total: ${calculateTotalCost(item)}</div>
+              <div className="cart-item-total">Total: ${calculateIndividualTotals(item)}</div>
               <button className="cart-item-delete" onClick={() => handleRemove(item)}>Delete</button>
             </div>
           </div>
@@ -76,7 +77,10 @@ dispatch(removeItem({name:item.name}));
       <div className="continue_shopping_btn">
         <button className="get-started-button" onClick={(e) => handleContinueShopping(e)}>Continue Shopping</button>
         <br />
-        <button className="get-started-button1">Checkout</button>
+        <button className="get-started-button1" onClick={()=>handleCheckout()}>Checkout</button>
+        <h2>Total Cart Amount: ${calculateGrandTotal()}</h2>
+
+        
       </div>
     </div>
   );
